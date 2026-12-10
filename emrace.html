@@ -1588,7 +1588,7 @@ footer{
     });
   });
 
-  // Contact form submission with SweetAlert2 feedback
+ // Contact form submission with SweetAlert2 feedback
   const contactForm = document.getElementById("contactForm");
 
   function escapeHTML(str) {
@@ -1610,15 +1610,30 @@ footer{
         return;
       }
 
-      const fullName = escapeHTML(contactForm.fullName.value.trim());
-      const email = escapeHTML(contactForm.email.value.trim());
-      const subject = escapeHTML(contactForm.subject.value.trim());
+      const fullName = escapeHTML(contactForm.fullName?.value.trim() || "Friend");
+      const email = escapeHTML(contactForm.email?.value.trim() || "");
+      const subjectRaw = (contactForm.subject?.value || "").trim().toLowerCase();
+
+      let title = `Thank you, ${fullName}!`;
+      let mainMessage = "We've received your message at <strong>Noretsoret</strong> and appreciate you reaching out to us.";
+
+      if (subjectRaw.includes("prayer")) {
+        title = `Prayer Request Received, ${fullName}`;
+        mainMessage = "Thank you for trusting <strong>Noretsoret</strong> with your prayer request. Our fellowship family is standing in faith and praying with you.";
+      } else if (subjectRaw.includes("suggestion") || subjectRaw.includes("comment") || subjectRaw.includes("feedback")) {
+        title = `Thank You for Your Feedback, ${fullName}!`;
+        mainMessage = "We've received your suggestion/comment at <strong>Noretsoret</strong>. Your input helps our union grow and serve better.";
+      }
+
+      const replyLine = email
+        ? `If a follow-up is needed, we will reach out to you at <b>${email}</b>.`
+        : "Our team will review it and follow up if needed.";
 
       Swal.fire({
         icon: "success",
-        title: "Message Sent!",
-        html: `Thank you, <strong>${fullName}</strong>!<br>Your message regarding <b>${subject}</b> has been received. We will reply to <b>${email}</b> soon.`,
-        confirmButtonText: "OK",
+        title: title,
+        html: `${mainMessage}<br><br>${replyLine}`,
+        confirmButtonText: "God Bless!",
         confirmButtonColor: "#1e3c72"
       });
 
